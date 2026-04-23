@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея пользователя</title>
+</head>
+<body>
+    <h1>Привет {{ user }}!</h1>
+
+    <a href="/logout">Выйти</a>
+    <a href="/message">Перейти в чат</a>
+
+    <form action="/upload_photo" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Загрузить фото</button>
+    </form>
+
+    <h3>Твои фотографии:</h3>
+
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+        {% if photos %}
+            {% for photo in photos %}
+                <div style="text-align:center; border:1px solid #ccc; padding:10px; border-radius:8px;">
+                    <img src="{{ photo }}" alt="Фото пользователя" width="200" style="display:block; margin-bottom:10px;">
+                    <form action="/delete_photo" method="post">
+                        <input type="hidden" name="photo" value="{{ photo }}">
+                        <button type="submit">Удалить</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>У тебя пока нет загруженных фото.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
